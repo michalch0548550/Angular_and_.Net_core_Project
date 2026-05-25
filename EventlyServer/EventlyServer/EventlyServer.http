@@ -1,0 +1,6 @@
+@EventlyServer_HostAddress = http://localhost:5182
+
+GET {{EventlyServer_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

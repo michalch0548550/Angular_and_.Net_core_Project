@@ -1,0 +1,88 @@
+<!-- : מזהה רעיון, שם רעיון, סוג הפעילות, קהל יעד, משך זמן (בדקות), סטטוס רעיון -->
+
+<form [formGroup]="myForm" (ngSubmit)="onSubmit()">
+
+    <label for="ideaName">שם הרעיון:</label>
+    <input placeholder="name" formControlName="Name" />
+    <div *ngIf="myForm.controls['Name'].touched">
+        <div *ngIf="myForm.controls['Name'].errors?.['minlength']">חובה להכיל לפחות 3 תויים</div>
+    </div>
+    <div *ngIf="myForm.controls['Name'].dirty && myForm.controls['Name'].errors?.['notUnique']">
+         שימו לב: שם הרעיון הזה כבר קיים במערכת!
+    </div>
+    <div *ngIf="myForm.controls['Name'].touched && myForm.controls['Name'].errors?.['required']">
+    חובה להזין שם רעיון
+     </div>
+    <br />
+        <br />
+
+     <label for="id">מזהה הרעיון:</label>
+    <input  type="number" placeholder="id" formControlName="id" />
+    <div *ngIf="myForm.controls['id'].dirty && myForm.controls['id'].errors?.['notUnique']">
+         שימו לב: שם המזהה הזה כבר קיים במערכת!
+    </div>
+    <div *ngIf="myForm.controls['id'].touched && myForm.controls['id'].errors?.['required']">
+    חובה להזין מזהה רעיון
+     </div>
+    <br />
+        <br />
+
+    <label for="activityType">סוג הפעילות:</label>
+<select id="activityType" formControlName="activityType">
+    <option value="" disabled selected>בחר סוג פעילות...</option>
+    <option value="workshop">סדנה</option>
+    <option value="lecture">הרצאה</option>
+    <option value="game">משחק חברתי</option>
+    <option value="performance">הופעה</option>
+</select>
+<div *ngIf="myForm.controls['activityType'].touched && myForm.controls['activityType'].errors?.['required']">
+    חובה לבחור את סוג הפעילות
+</div>
+   <br />
+       <br />
+
+  <label for="targetAudience">קהל יעד:</label>
+<select id="targetAudience" formControlName="targetAudience">
+    <option value="" disabled selected>בחר קהל יעד...</option>
+    <option value="children">ילדים </option>
+    <option value="youth">נוער </option>
+    <option value="students">סטודנטים </option>
+    <option value="adults">מבוגרים </option>
+    <option value="seniors">אזרחים ותיקים </option>
+    <option value="families">משפחות </option>
+    <option value="professionals">אנשי מקצוע </option>
+</select>
+    <br />
+    <br />
+
+<div *ngIf="myForm.controls['targetAudience'].touched && myForm.controls['targetAudience'].errors?.['required']">
+    חובה לבחור את קהל היעד המיועד
+</div>
+  
+
+<label for="duration">משך זמן (בדקות):</label>
+<input 
+  type="number" 
+  formControlName="duration" 
+  placeholder="הכנס דקות..." 
+/>
+<div *ngIf="myForm.controls['duration'].touched && myForm.controls['duration'].errors?.['required']">
+    חובה להזין משך זמן
+</div>
+<div *ngIf="myForm.controls['duration'].errors?.['min']">
+    משך הזמן חייב להיות מספר חיובי
+</div>
+    <br />
+    <br />
+
+<label for="status">סטטוס רעיון:</label>
+<select  formControlName="status">
+    <option value="pending">ממתין לאישור</option>
+    <option value="approved">מאושר</option>
+    <option value="rejected">נדחה</option>
+</select>
+    <br />
+    <br />
+
+<button type="submit" [disabled]="!myForm.valid">send</button>
+</form>

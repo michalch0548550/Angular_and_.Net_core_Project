@@ -1,0 +1,23 @@
+<table >
+  <thead>
+    <tr>
+      <th>מזהה</th>
+      <th>שם</th>
+      <th>סוג</th>
+      <th>קהל יעד</th>
+      <th>פעולות</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let idea of ideas$ | async">
+      <td>{{ idea.id }}</td>
+      <td>{{ idea.Name }}</td>
+      <td>{{ idea.activityType }}</td>
+      <td>{{ idea.targetAudience }}</td>
+      <td>
+        <button (click)="onEdit(idea)">ערוך</button>
+        <button (click)="onDelete(idea.id)">מחק</button>
+      </td>
+    </tr>
+  </tbody>
+</table>
